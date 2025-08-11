@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as React from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { User } from "@shared/schema";
 import { Header } from "@/components/layout/Header";
@@ -114,20 +115,22 @@ export default function SettingsPage() {
   });
 
   // Update form when user data loads
-  if (user && !form.formState.isDirty) {
-    form.reset({
-      name: user.name,
-      email: user.email,
-      rank: user.rank || "Aspirant",
-      theme: (user.theme as "civil" | "military" | "nautical") || "military",
-      notifications: true,
-      autoScheduling: true,
-      studyGoal: 3,
-      fitnessGoal: 4,
-      workScheduleFlexibility: "high",
-      preferredStudyTime: "evening",
-    });
-  }
+  React.useEffect(() => {
+    if (user && !form.formState.isDirty) {
+      form.reset({
+        name: user.name,
+        email: user.email,
+        rank: user.rank || "Aspirant",
+        theme: (user.theme as "civil" | "military" | "nautical") || "military",
+        notifications: true,
+        autoScheduling: true,
+        studyGoal: 3,
+        fitnessGoal: 4,
+        workScheduleFlexibility: "high",
+        preferredStudyTime: "evening",
+      });
+    }
+  }, [user, form]);
 
   const onSubmit = (data: SettingsFormData) => {
     updateUserMutation.mutate({
