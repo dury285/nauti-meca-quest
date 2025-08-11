@@ -280,8 +280,14 @@ export class MemStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
     const user: User = { 
-      ...insertUser, 
       id,
+      username: insertUser.username,
+      email: insertUser.email,
+      name: insertUser.name,
+      rank: insertUser.rank ?? "Aspirant",
+      level: insertUser.level ?? 1,
+      xp: insertUser.xp ?? 0,
+      theme: insertUser.theme ?? "military",
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -304,8 +310,15 @@ export class MemStorage implements IStorage {
   async createStudyModule(insertModule: InsertStudyModule): Promise<StudyModule> {
     const id = randomUUID();
     const module: StudyModule = { 
-      ...insertModule, 
       id,
+      userId: insertModule.userId,
+      name: insertModule.name,
+      description: insertModule.description ?? null,
+      category: insertModule.category,
+      totalChapters: insertModule.totalChapters ?? 10,
+      completedChapters: insertModule.completedChapters ?? 0,
+      xpReward: insertModule.xpReward ?? 100,
+      isCompleted: insertModule.isCompleted ?? false,
       lastStudied: null,
     };
     this.studyModules.set(id, module);
@@ -328,8 +341,14 @@ export class MemStorage implements IStorage {
   async createPhysicalActivity(insertActivity: InsertPhysicalActivity): Promise<PhysicalActivity> {
     const id = randomUUID();
     const activity: PhysicalActivity = { 
-      ...insertActivity, 
       id,
+      userId: insertActivity.userId,
+      type: insertActivity.type,
+      target: insertActivity.target ?? null,
+      current: insertActivity.current ?? null,
+      unit: insertActivity.unit ?? null,
+      progress: insertActivity.progress ?? 0,
+      xpReward: insertActivity.xpReward ?? 50,
       lastPerformed: null,
     };
     this.physicalActivities.set(id, activity);
@@ -352,8 +371,13 @@ export class MemStorage implements IStorage {
   async createAchievement(insertAchievement: InsertAchievement): Promise<Achievement> {
     const id = randomUUID();
     const achievement: Achievement = { 
-      ...insertAchievement, 
       id,
+      userId: insertAchievement.userId,
+      title: insertAchievement.title,
+      description: insertAchievement.description ?? null,
+      category: insertAchievement.category,
+      icon: insertAchievement.icon ?? "star",
+      xpReward: insertAchievement.xpReward ?? 100,
       earnedAt: new Date(),
     };
     this.achievements.set(id, achievement);
@@ -377,8 +401,16 @@ export class MemStorage implements IStorage {
   async createScheduleEvent(insertEvent: InsertScheduleEvent): Promise<ScheduleEvent> {
     const id = randomUUID();
     const event: ScheduleEvent = { 
-      ...insertEvent, 
       id,
+      userId: insertEvent.userId,
+      title: insertEvent.title,
+      description: insertEvent.description ?? null,
+      type: insertEvent.type,
+      category: insertEvent.category ?? null,
+      scheduledAt: insertEvent.scheduledAt,
+      duration: insertEvent.duration ?? 60,
+      xpReward: insertEvent.xpReward ?? 50,
+      isCompleted: insertEvent.isCompleted ?? false,
     };
     this.scheduleEvents.set(id, event);
     return event;

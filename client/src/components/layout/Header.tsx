@@ -51,7 +51,7 @@ export function Header() {
     );
   }
 
-  const nextLevelXP = user.level * 250; // Simple XP calculation
+  const nextLevelXP = (user.level || 1) * 250; // Simple XP calculation
 
   return (
     <>
@@ -75,8 +75,8 @@ export function Header() {
             <div className="flex items-center space-x-6">
               {/* XP Display */}
               <XPDisplay 
-                currentXP={user.xp} 
-                level={user.level} 
+                currentXP={user.xp || 0} 
+                level={user.level || 1} 
                 nextLevelXP={nextLevelXP} 
               />
 

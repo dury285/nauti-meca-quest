@@ -8,6 +8,7 @@ import { UserProvider } from "@/contexts/UserContext";
 import Dashboard from "@/pages/dashboard";
 import Study from "@/pages/study";
 import Training from "@/pages/training";
+import CalendarPage from "@/pages/calendar";
 import Achievements from "@/pages/achievements";
 import Settings from "@/pages/settings";
 import NotFound from "@/pages/not-found";
@@ -18,7 +19,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/study" component={Study} />
       <Route path="/training" component={Training} />
-      <Route path="/calendar" component={Dashboard} />
+      <Route path="/calendar" component={CalendarPage} />
       <Route path="/achievements" component={Achievements} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />

@@ -47,7 +47,7 @@ export default function Dashboard() {
                 <>
                   <StatCard
                     title="Sessions cette semaine"
-                    value={stats.weekSessions}
+                    value={stats.weekSessions || 0}
                     trend={{ value: "+3 vs semaine dernière", isPositive: true }}
                     icon={<Clock className="text-emerald-600" size={20} />}
                     iconBg="bg-emerald-100"
@@ -55,7 +55,7 @@ export default function Dashboard() {
                   
                   <StatCard
                     title="Streak d'étude"
-                    value={`${stats.studyStreak} jours`}
+                    value={`${stats.studyStreak || 0} jours`}
                     trend={{ value: "Record personnel", isPositive: true }}
                     icon={<Flame className="text-amber-600" size={20} />}
                     iconBg="bg-amber-100"
@@ -63,7 +63,7 @@ export default function Dashboard() {
                   
                   <StatCard
                     title="Badges obtenus"
-                    value={stats.totalBadges}
+                    value={stats.totalBadges || 0}
                     trend={{ value: "2 cette semaine", isPositive: true }}
                     icon={<Trophy className="text-purple-600" size={20} />}
                     iconBg="bg-purple-100"

@@ -34,15 +34,15 @@ export function Sidebar() {
         <nav className="space-y-2">
           {navigationItems.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href}>
-              <a className={cn(
-                "flex items-center space-x-3 px-3 py-2 rounded-lg font-medium transition-colors",
+              <div className={cn(
+                "flex items-center space-x-3 px-3 py-2 rounded-lg font-medium transition-colors cursor-pointer",
                 location === href
                   ? "bg-navy-50 text-navy-700"
                   : "text-slate-700 hover:bg-slate-50"
               )}>
                 <Icon size={18} />
                 <span>{label}</span>
-              </a>
+              </div>
             </Link>
           ))}
         </nav>
@@ -68,10 +68,10 @@ export function Sidebar() {
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-1">
                   <span className="text-slate-600">Académique</span>
-                  <span className="text-slate-800 font-medium">{stats.academicProgress}%</span>
+                  <span className="text-slate-800 font-medium">{stats.academicProgress || 0}%</span>
                 </div>
                 <ProgressBar 
-                  progress={stats.academicProgress} 
+                  progress={stats.academicProgress || 0} 
                   className="bg-gradient-to-r from-emerald-500 to-emerald-600" 
                 />
               </div>
@@ -80,10 +80,10 @@ export function Sidebar() {
               <div>
                 <div className="flex justify-between text-sm mb-1">
                   <span className="text-slate-600">Physique</span>
-                  <span className="text-slate-800 font-medium">{stats.physicalProgress}%</span>
+                  <span className="text-slate-800 font-medium">{stats.physicalProgress || 0}%</span>
                 </div>
                 <ProgressBar 
-                  progress={stats.physicalProgress} 
+                  progress={stats.physicalProgress || 0} 
                   className="bg-gradient-to-r from-orange-500 to-orange-600" 
                 />
               </div>

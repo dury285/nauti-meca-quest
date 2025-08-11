@@ -65,7 +65,7 @@ export function RecentAchievements() {
 
   // Show only the 4 most recent achievements
   const recentAchievements = achievements
-    .sort((a, b) => new Date(b.earnedAt).getTime() - new Date(a.earnedAt).getTime())
+    .sort((a, b) => new Date(b.earnedAt || 0).getTime() - new Date(a.earnedAt || 0).getTime())
     .slice(0, 4);
 
   return (

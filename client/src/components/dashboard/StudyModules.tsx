@@ -84,7 +84,7 @@ export function StudyModules() {
           const Icon = moduleIcons[module.category as keyof typeof moduleIcons] || Cog;
           const iconColor = moduleColors[module.category as keyof typeof moduleColors] || "bg-blue-100 text-blue-600";
           const progressColor = progressColors[module.category as keyof typeof progressColors] || "bg-blue-500";
-          const progressPercent = (module.completedChapters / module.totalChapters) * 100;
+          const progressPercent = ((module.completedChapters || 0) / (module.totalChapters || 1)) * 100;
           
           return (
             <div key={module.id} className="border border-slate-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
@@ -108,7 +108,7 @@ export function StudyModules() {
                 className={progressColor}
               />
               <div className="flex items-center justify-between mt-2 text-xs text-slate-500">
-                <span>{module.completedChapters}/{module.totalChapters} chapitres</span>
+                <span>{module.completedChapters || 0}/{module.totalChapters || 0} chapitres</span>
                 <span>
                   {module.lastStudied 
                     ? `Dernière session: ${new Date(module.lastStudied).toLocaleDateString()}`

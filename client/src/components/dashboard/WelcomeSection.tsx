@@ -26,9 +26,9 @@ export function WelcomeSection() {
     );
   }
 
-  const nextLevelXP = user.level * 250;
-  const progressPercent = (user.xp / nextLevelXP) * 100;
-  const xpToNext = nextLevelXP - user.xp;
+  const nextLevelXP = (user.level || 1) * 250;
+  const progressPercent = ((user.xp || 0) / nextLevelXP) * 100;
+  const xpToNext = nextLevelXP - (user.xp || 0);
 
   return (
     <div className="bg-gradient-to-br from-navy-500 via-navy-600 to-military-700 rounded-xl shadow-lg text-white p-8 mb-8">
@@ -39,7 +39,7 @@ export function WelcomeSection() {
         </div>
         <div className="text-right">
           <p className="text-navy-100 text-sm">Niveau actuel</p>
-          <p className="text-3xl font-bold">{user.level}</p>
+          <p className="text-3xl font-bold">{user.level || 1}</p>
         </div>
       </div>
       
@@ -47,7 +47,7 @@ export function WelcomeSection() {
       <div className="mt-6">
         <div className="flex justify-between text-sm mb-2">
           <span>Progression niveau</span>
-          <span>{user.xp}/{nextLevelXP} XP</span>
+          <span>{user.xp || 0}/{nextLevelXP} XP</span>
         </div>
         <div className="w-full bg-navy-700 rounded-full h-3">
           <div 

@@ -110,14 +110,14 @@ export function PhysicalTraining() {
           const target = activityTargets[activity.type as keyof typeof activityTargets] || activity.target;
           
           const getTrendText = () => {
-            if (activity.progress >= 100) return "Objectif atteint!";
+            if ((activity.progress || 0) >= 100) return "Objectif atteint!";
             if (activity.type === "running") return "-15s cette semaine";
             if (activity.type === "pushups") return "+3 cette semaine";
             return "En progression";
           };
 
           const getTrendColor = () => {
-            if (activity.progress >= 100) return "text-emerald-600";
+            if ((activity.progress || 0) >= 100) return "text-emerald-600";
             return "text-orange-600";
           };
 
@@ -139,7 +139,7 @@ export function PhysicalTraining() {
                 </div>
               </div>
               <ProgressBar 
-                progress={activity.progress} 
+                progress={activity.progress || 0} 
                 className={progressColor}
               />
             </div>
