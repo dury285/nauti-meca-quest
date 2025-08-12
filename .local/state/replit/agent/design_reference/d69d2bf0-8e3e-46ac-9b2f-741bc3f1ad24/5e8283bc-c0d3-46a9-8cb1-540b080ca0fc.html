@@ -1,0 +1,534 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFit Pro - Dashboard Personnalisé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'military': {
+                        100: '#F3F4F6',
+                        200: '#E5E7EB',
+                        300: '#D1D5DB',
+                        400: '#9CA3AF',
+                        500: '#6B7280',
+                        600: '#4B5563',
+                        700: '#374151',
+                        800: '#1F2937',
+                        900: '#111827'
+                    },
+                    'nautique': {
+                        100: '#EBF8FF',
+                        200: '#BEE3F8',
+                        300: '#90CDF4',
+                        400: '#63B3ED',
+                        500: '#4299E1',
+                        600: '#3182CE',
+                        700: '#2B77CB',
+                        800: '#2C5282',
+                        900: '#2A4365'
+                    }
+                },
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif']
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: AppLayout -->
+    <div class="min-h-screen flex">
+        <!-- @COMPONENT: Sidebar -->
+        <aside class="w-64 bg-white shadow-lg border-r border-gray-200 fixed h-full overflow-y-auto">
+            <!-- @COMPONENT: UserProfile -->
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <!-- Profile image placeholder for avatar upload -->
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white font-semibold text-lg" data-mock="true">
+                        A
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900" data-bind="user.name">Alexandre M.</h3>
+                        <div class="flex items-center space-x-1 mt-1">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                            </div>
+                            <span class="text-sm text-gray-500" data-bind="user.level">Niveau 23</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- @COMPONENT: XPProgressBar -->
+                <div class="mt-4">
+                    <div class="flex justify-between text-xs text-gray-600 mb-1">
+                        <span>XP: 2,847 / 3,200</span>
+                        <span>Niveau suivant</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 89%" data-bind="user.xpProgress"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: UserProfile -->
+
+            <!-- @COMPONENT: Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg font-medium">
+                    <i class="fas fa-home w-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+                <div class="pt-4">
+                    <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Études</h4>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-anchor w-5 text-blue-600"></i>
+                        <span>BTS Maintenance Nautique</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-cog w-5 text-green-600"></i>
+                        <span>Mécatronique</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-calendar-alt w-5 text-purple-600"></i>
+                        <span>Planning Révisions</span>
+                    </a>
+                </div>
+
+                <div class="pt-4">
+                    <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Entraînement</h4>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-dumbbell w-5 text-red-600"></i>
+                        <span>Prépa Physique</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-trophy w-5 text-yellow-600"></i>
+                        <span>Objectifs</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-chart-line w-5 text-indigo-600"></i>
+                        <span>Performances</span>
+                    </a>
+                </div>
+
+                <div class="pt-4">
+                    <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Personnalisation</h4>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-palette w-5 text-pink-600"></i>
+                        <span>Thèmes</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i class="fas fa-sliders-h w-5 text-gray-600"></i>
+                        <span>Paramètres</span>
+                    </a>
+                </div>
+            </nav>
+            <!-- @END_COMPONENT: Navigation -->
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <main class="flex-1 ml-64 p-6">
+            <!-- @COMPONENT: Header -->
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Dashboard Personnel</h1>
+                    <p class="text-gray-600 mt-1">Bienvenue, prêt pour une nouvelle session d'entraînement ?</p>
+                </div>
+                
+                <!-- @COMPONENT: ThemeSelector -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-white p-2 rounded-lg border">
+                        <label class="text-sm font-medium text-gray-700">Thème:</label>
+                        <select class="text-sm border-0 focus:ring-0 bg-transparent" data-event="change:handleThemeChange">
+                            <option value="civil">Civil</option>
+                            <option value="military">Militaire</option>
+                            <option value="nautique">Nautique</option>
+                        </select>
+                    </div>
+                    
+                    <button class="p-2 bg-white border rounded-lg hover:bg-gray-50" data-event="click:toggleCustomization">
+                        <i class="fas fa-edit text-gray-600"></i>
+                    </button>
+                    
+                    <button class="p-2 bg-white border rounded-lg hover:bg-gray-50" data-event="click:showNotifications">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
+                    </button>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: StatsOverview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- @COMPONENT: StatCard -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">XP Total</p>
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.totalXP">45,234</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-star text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-green-600 text-sm font-medium">+12.5%</span>
+                        <span class="text-gray-500 text-sm">vs semaine dernière</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Heures d'Étude</p>
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.studyHours">127h</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-book text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-green-600 text-sm font-medium">+8.2%</span>
+                        <span class="text-gray-500 text-sm">ce mois</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Séances Sport</p>
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.workoutSessions">43</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-dumbbell text-red-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-green-600 text-sm font-medium">+15.3%</span>
+                        <span class="text-gray-500 text-sm">ce mois</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Badges Gagnés</p>
+                            <p class="text-2xl font-bold text-gray-900" data-bind="stats.badges">18</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-trophy text-yellow-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-green-600 text-sm font-medium">+3</span>
+                        <span class="text-gray-500 text-sm">cette semaine</span>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatCard -->
+            </div>
+            <!-- @END_COMPONENT: StatsOverview -->
+
+            <!-- @COMPONENT: MainDashboardGrid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- @COMPONENT: StudyProgress -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Progression BTS Maintenance Nautique</h3>
+                        <button class="text-blue-600 hover:text-blue-700 text-sm font-medium" data-event="click:viewAllSubjects">
+                            Voir tout
+                        </button>
+                    </div>
+                    
+                    <!-- @MAP: subjects.map(subject => ( -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-ship text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900" data-mock="true">Systèmes Hydrauliques</h4>
+                                    <p class="text-sm text-gray-500">Chapitre 3/8 • 12h restantes</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-medium text-gray-900">75%</div>
+                                <div class="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                                    <div class="bg-blue-600 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-bolt text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900" data-mock="true">Électronique Marine</h4>
+                                    <p class="text-sm text-gray-500">Chapitre 6/10 • 8h restantes</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-medium text-gray-900">60%</div>
+                                <div class="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                                    <div class="bg-green-600 h-2 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-cog text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900" data-mock="true">Automatismes</h4>
+                                    <p class="text-sm text-gray-500">Chapitre 2/6 • 15h restantes</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-medium text-gray-900">33%</div>
+                                <div class="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                                    <div class="bg-purple-600 h-2 rounded-full" style="width: 33%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+                <!-- @END_COMPONENT: StudyProgress -->
+
+                <!-- @COMPONENT: QuickActions -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Actions Rapides</h3>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center space-x-3 p-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-left transition-colors" data-event="click:startStudySession">
+                            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-play text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">Session d'étude</div>
+                                <div class="text-sm text-gray-500">Démarrer maintenant</div>
+                            </div>
+                        </button>
+
+                        <button class="w-full flex items-center space-x-3 p-3 bg-red-50 hover:bg-red-100 rounded-lg text-left transition-colors" data-event="click:startWorkout">
+                            <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-dumbbell text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">Entraînement</div>
+                                <div class="text-sm text-gray-500">Programme du jour</div>
+                            </div>
+                        </button>
+
+                        <button class="w-full flex items-center space-x-3 p-3 bg-green-50 hover:bg-green-100 rounded-lg text-left transition-colors" data-event="click:takeQuiz">
+                            <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-question text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">Quiz rapide</div>
+                                <div class="text-sm text-gray-500">Test de connaissances</div>
+                            </div>
+                        </button>
+
+                        <button class="w-full flex items-center space-x-3 p-3 bg-purple-50 hover:bg-purple-100 rounded-lg text-left transition-colors" data-event="click:reviewPlanning">
+                            <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar text-white"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-900">Planning</div>
+                                <div class="text-sm text-gray-500">Réviser les objectifs</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: QuickActions -->
+            </div>
+            <!-- @END_COMPONENT: MainDashboardGrid -->
+
+            <!-- @COMPONENT: BottomSection -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- @COMPONENT: PhysicalTraining -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Préparation Physique Militaire</h3>
+                        <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">Standards Marine</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- @COMPONENT: ExerciseProgress -->
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-running text-red-600"></i>
+                                    <span class="font-medium text-gray-900">Course 12 minutes</span>
+                                </div>
+                                <span class="text-sm text-gray-500">Objectif: 2800m</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-gray-900" data-bind="exercise.distance">2650m</span>
+                                <div class="text-right">
+                                    <div class="text-sm text-gray-500">94.6%</div>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-red-600 h-2 rounded-full" style="width: 94.6%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-hand-paper text-red-600"></i>
+                                    <span class="font-medium text-gray-900">Pompes</span>
+                                </div>
+                                <span class="text-sm text-gray-500">Objectif: 50</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-gray-900" data-bind="exercise.pushups">47</span>
+                                <div class="text-right">
+                                    <div class="text-sm text-gray-500">94%</div>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-red-600 h-2 rounded-full" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-swimmer text-red-600"></i>
+                                    <span class="font-medium text-gray-900">Natation 500m</span>
+                                </div>
+                                <span class="text-sm text-gray-500">Objectif: 12min</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-gray-900" data-bind="exercise.swimming">11:45</span>
+                                <div class="text-right">
+                                    <div class="text-sm text-green-600">Réussi ✓</div>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_COMPONENT: ExerciseProgress -->
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: PhysicalTraining -->
+
+                <!-- @COMPONENT: Achievements -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Derniers Achievements</h3>
+                        <button class="text-blue-600 hover:text-blue-700 text-sm font-medium" data-event="click:viewAllAchievements">
+                            Voir tout
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- @MAP: achievements.map(achievement => ( -->
+                        <div class="flex items-center space-x-4 p-3 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-medal text-white text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900" data-mock="true">Maître Hydraulique</h4>
+                                <p class="text-sm text-gray-600">Complété tous les chapitres hydrauliques</p>
+                                <p class="text-xs text-gray-500 mt-1">Il y a 2 jours • +500 XP</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-fire text-white text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900" data-mock="true">Série d'Enfer</h4>
+                                <p class="text-sm text-gray-600">14 jours consécutifs d'entraînement</p>
+                                <p class="text-xs text-gray-500 mt-1">Il y a 5 jours • +750 XP</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-brain text-white text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900" data-mock="true">Quiz Master</h4>
+                                <p class="text-sm text-gray-600">100% de réussite sur 10 quiz consécutifs</p>
+                                <p class="text-xs text-gray-500 mt-1">Il y a 1 semaine • +300 XP</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: Achievements -->
+            </div>
+            <!-- @END_COMPONENT: BottomSection -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: AppLayout -->
+
+    <!-- @COMPONENT: FloatingActionButton -->
+    <button class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-full shadow-lg flex items-center justify-center text-white transition-all duration-200 transform hover:scale-110" data-event="click:showQuickMenu">
+        <i class="fas fa-plus text-xl"></i>
+    </button>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <script>
+    // TODO: Implement state management for theme switching, progress tracking, and customization
+    // TODO: Implement drag-and-drop functionality for dashboard widgets
+    // TODO: Implement XP calculation and level progression system
+    // TODO: Implement notification system for study reminders and achievements
+    // TODO: Implement data persistence for user progress and preferences
+    
+    (function() {
+        'use strict';
+        
+        // Sample interactive behavior for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bars on load
+            const progressBars = document.querySelectorAll('[style*="width:"]');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1s ease-in-out';
+                    bar.style.width = width;
+                }, 500);
+            });
+
+            // Add hover effects to stat cards
+            const statCards = document.querySelectorAll('.bg-white');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+                    this.style.transition = 'all 0.2s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+                });
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
